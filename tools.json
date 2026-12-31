@@ -1,0 +1,47 @@
+[
+  {
+    "name": "cn_asbe_list_standards",
+    "description": "List China's Accounting Standards for Business Enterprises (ASBE, 企业会计准则, also called PRC GAAP or CAS) as published by the Ministry of Finance of China: the Basic Standard and the numbered specific standards, each with its Chinese title, issuing document number where the Ministry gives one, and the date the Ministry lists for that version. Where two versions of one standard are published side by side (for example ASBE 22 financial instruments under the 2006 and 2017 documents) both rows are returned and the newest is flagged. Use it to find a standard's number before reading its text with cn_asbe_get_standard. Titles are in Chinese as published.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "cn_asbe_get_standard",
+    "description": "Read the text of one of China's Accounting Standards for Business Enterprises (ASBE, 企业会计准则, PRC GAAP) from the Ministry of Finance of China, by standard number, whole or one article at a time. Example: number 33 with article 36 returns Article 36 of ASBE 33 Consolidated Financial Statements (合并财务报表) with its chapter and section. Every answer labels the version it read: issuing document number, the Ministry's listed date, the effective date the standard states (自...起施行), and any other listed version of the same standard. Without article it returns the chapter outline and the articles in order, continuing with from_article when the standard is long. Text is in Chinese as published; it covers the standard itself, while later interpretations and application guidance are separate documents.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Standard number, e.g. 33 for ASBE 33 or 14 for ASBE 14 Revenue. Use 0 or \"basic\" for the Basic Standard (基本准则)."
+        },
+        "article": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Article to return, as a number (36) or in Chinese (第三十六条). Leave out for the outline and full text."
+        },
+        "version": {
+          "type": "string",
+          "description": "Which listed version to read when a standard has more than one: a document number (财会〔2006〕3号) or a year (2006). Default is the newest listed version."
+        },
+        "from_article": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "When reading the full text of a long standard, the article number to start from. Use the next_from_article value of the previous answer."
+        }
+      },
+      "required": [
+        "number"
+      ]
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-china-accounting-standards",
+  "version": "0.1.0",
+  "description": "China Accounting Standards for Business Enterprises (ASBE, 企业会计准则).",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-china-accounting-standards": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "china-accounting-standards"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-china-accounting-standards.git"
+  },
+  "mcpName": "io.github.pipeworx-io/china-accounting-standards",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "china-accounting-standards",
+    "gatewaySlug": "china-accounting-standards",
+    "sourceHash": "v1-23bfade7f57a4f749102118032e57e07266777132e3945f5717732edec2cb94e",
+    "sourceCommit": "d01242f5ef0fafe3d62f0ea91722f92d9e440678"
+  }
+}
